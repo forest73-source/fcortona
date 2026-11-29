@@ -1,0 +1,50 @@
+/* Natale — si attiva da solo dal 1° dicembre al 6 gennaio (vedi site.js).
+   Stile sobrio, in tono col sito: neve di luce bianca e oro, stella sul logo,
+   un augurio nel primo schermo e un biglietto in basso che si può chiudere. */
+:root{--xm-gold:#c9a24a;--xm-gold-hi:#ffe29a;--xm-wine:#5c1622;--xm-wine-2:#2e0a11;--xm-cream:#f1ece2}
+
+/* neve di luce: sopra la pagina ma sotto il menu, non blocca i clic */
+.xm-snow{position:fixed;inset:0;width:100%;height:100%;z-index:900;pointer-events:none}
+
+/* stella che brilla accanto al logo */
+.natale header .logo,.natale .site-header .logo{position:relative}
+.natale header .logo::after,.natale .site-header .logo::after{content:"✦";position:absolute;top:-.55em;right:-1.05em;font-size:.62em;line-height:1;
+  color:var(--xm-gold-hi);text-shadow:0 0 10px rgba(255,214,120,.85),0 0 22px rgba(255,190,90,.45);animation:xm-twinkle 2.8s ease-in-out infinite}
+@keyframes xm-twinkle{0%,100%{opacity:.45;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(20deg)}}
+
+/* augurio nel primo schermo della home */
+.xm-greet{display:inline-flex;align-items:center;gap:.7rem;margin:0 0 1.1rem;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;
+  font-size:clamp(1.15rem,2.2vw,1.45rem);letter-spacing:.04em;color:var(--xm-gold-hi)}
+.xm-greet i{font-style:normal;font-size:.7em;color:var(--xm-gold);animation:xm-twinkle 2.8s ease-in-out infinite}
+.xm-greet i:last-child{animation-delay:1.4s}
+
+/* calore dietro l'opera della home */
+.natale .glow-frame{box-shadow:0 0 0 1px rgba(201,162,74,.25),0 0 90px rgba(150,30,45,.28),0 0 160px rgba(201,162,74,.12)}
+
+/* augurio in fondo a ogni pagina */
+.xm-foot{margin:0 auto 1.6rem;padding:1.1rem 1rem;text-align:center;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;
+  font-size:1.2rem;color:var(--xm-gold-hi);border-bottom:1px solid rgba(201,162,74,.18)}
+.xm-foot span{font-style:normal;font-size:.75em;color:var(--xm-gold);margin:0 .6rem}
+
+/* biglietto in basso, si chiude con la × */
+.xm-card{position:fixed;z-index:950;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));
+  display:flex;align-items:center;gap:.9rem;max-width:min(380px,calc(100vw - 32px));padding:.85rem 2.6rem .85rem 1rem;box-sizing:border-box;
+  background:linear-gradient(135deg,var(--xm-wine),var(--xm-wine-2));border:1px solid rgba(201,162,74,.55);
+  box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.3) inset;color:var(--xm-cream);
+  opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.xm-card.show{opacity:1;transform:none}
+.xm-card .xm-star{flex:none;display:grid;place-items:center;width:40px;height:40px;border:1px solid rgba(201,162,74,.5);color:var(--xm-gold-hi);font-size:1.1rem;
+  text-shadow:0 0 10px rgba(255,214,120,.8)}
+.xm-card p{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.08rem;line-height:1.3}
+.xm-card a{display:inline-block;margin-top:.2rem;font-family:var(--font-sans,var(--sans,'Montserrat',system-ui,sans-serif));font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--xm-gold-hi);text-decoration:none;border-bottom:1px solid rgba(255,226,154,.45)}
+.xm-card a:hover,.xm-card a:focus-visible{color:#fff;border-color:#fff}
+.xm-card .xm-x{position:absolute;top:.35rem;right:.35rem;width:32px;height:32px;display:grid;place-items:center;background:none;border:0;
+  color:rgba(241,236,226,.7);font-size:1.2rem;line-height:1;cursor:pointer}
+.xm-card .xm-x:hover,.xm-card .xm-x:focus-visible{color:#fff}
+.xm-card :focus-visible{outline:2px solid var(--xm-gold-hi);outline-offset:2px}
+
+@media (prefers-reduced-motion:reduce){
+  .natale header .logo::after,.natale .site-header .logo::after,.xm-greet i{animation:none}
+  .xm-card{transition:none}
+}

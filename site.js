@@ -165,3 +165,107 @@ var SITE_MAIL = 'cortonaitalianpainter@gmail.com';
   document.addEventListener('contextmenu',function(e){ if(isImg(e.target)) e.preventDefault(); },{capture:true});
   document.addEventListener('dragstart',function(e){ if(e.target && e.target.tagName==='IMG') e.preventDefault(); },{capture:true});
 })();
+
+/* Natale: si accende da solo dal 1° dicembre al 6 gennaio (ora del visitatore).
+   Anteprima in qualsiasi giorno: aggiungi ?natale all'indirizzo; ?natale=0 la spegne. */
+(function () {
+  var q = location.search, on;
+  try {
+    if (/[?&]natale=0\b/.test(q)) sessionStorage.removeItem('natale');
+    else if (/[?&]natale\b/.test(q)) sessionStorage.setItem('natale', '1');
+    on = sessionStorage.getItem('natale') === '1';
+  } catch (e) { on = /[?&]natale\b/.test(q) && !/[?&]natale=0\b/.test(q); }
+  var d = new Date(), m = d.getMonth(), g = d.getDate();
+  if (!on && !(m === 11 || (m === 0 && g <= 6))) return;
+
+  var lang = (document.documentElement.lang || 'it').slice(0, 2);
+  var T = {
+    it: { greet: 'Buone Feste', card: 'Per Natale, regala un’opera originale.', cta: 'Scrivimi', close: 'Chiudi' },
+    en: { greet: 'Season’s Greetings', card: 'This Christmas, give an original work of art.', cta: 'Write to me', close: 'Close' },
+    de: { greet: 'Frohe Festtage', card: 'Zu Weihnachten ein Originalwerk verschenken.', cta: 'Schreiben Sie mir', close: 'Schließen' },
+    fr: { greet: 'Joyeuses fêtes', card: 'Pour Noël, offrez une œuvre originale.', cta: 'Écrivez-moi', close: 'Fermer' },
+    pt: { greet: 'Boas Festas', card: 'Neste Natal, ofereça uma obra original.', cta: 'Escreva-me', close: 'Fechar' },
+    zh: { greet: '节日快乐', card: '圣诞佳节，赠送一件原创艺术作品。', cta: '联系我', close: '关闭' }
+  }[lang] || null;
+  if (!T) return;
+  var root = document.documentElement;
+  root.classList.add('natale');
+  var css = document.createElement('link');
+  css.rel = 'stylesheet'; css.href = (document.querySelector('script[src*="site.js"]').getAttribute('src').replace(/site\.js.*$/, '')) + 'natale.css?v=20261129';
+  document.head.appendChild(css);
+
+  function ready(fn) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn); else fn(); }
+  ready(function () {
+    // augurio nel primo schermo della home
+    var sub = document.querySelector('.hero .hero-subtitle');
+    if (sub) {
+      var g = document.createElement('p'); g.className = 'xm-greet';
+      g.innerHTML = '<i aria-hidden="true">✦</i><span></span><i aria-hidden="true">✦</i>';
+      g.querySelector('span').textContent = T.greet;
+      sub.parentNode.insertBefore(g, sub);
+    }
+    // augurio in fondo alla pagina
+    var foot = document.querySelector('footer');
+    if (foot) {
+      var f = document.createElement('p'); f.className = 'xm-foot';
+      f.innerHTML = '<span aria-hidden="true">✦</span><em></em><span aria-hidden="true">✦</span>';
+      f.querySelector('em').textContent = T.greet + ' · Cortona Francesca';
+      foot.insertBefore(f, foot.firstChild);
+    }
+    // biglietto in basso (non nella pagina contatti); chiuso resta chiuso per tutta la visita
+    var closed = false; try { closed = sessionStorage.getItem('natale-card') === 'x'; } catch (e) {}
+    if (!closed && !/contatti\.html/.test(location.pathname)) {
+      var c = document.createElement('aside'); c.className = 'xm-card'; c.setAttribute('aria-label', T.greet);
+      c.innerHTML = '<span class="xm-star" aria-hidden="true">✦</span><div><p></p><a href="contatti.html"></a></div><button type="button" class="xm-x">×</button>';
+      c.querySelector('p').textContent = T.card;
+      c.querySelector('a').textContent = T.cta + ' →';
+      c.querySelector('.xm-x').setAttribute('aria-label', T.close);
+      c.querySelector('.xm-x').addEventListener('click', function () {
+        c.classList.remove('show'); setTimeout(function () { c.remove(); }, 600);
+        try { sessionStorage.setItem('natale-card', 'x'); } catch (e) {}
+      });
+      document.body.appendChild(c);
+      // compare quando si comincia a scorrere, così non copre il primo schermo
+      var shown = false;
+      function reveal() {
+        if (shown || window.scrollY < innerHeight * .5) return;
+        shown = true; c.classList.add('show'); removeEventListener('scroll', reveal);
+      }
+      addEventListener('scroll', reveal, { passive: true }); reveal();
+    }
+    // neve di luce: fiocchi bianchi e scintille d'oro, leggera e lenta
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var cv = document.createElement('canvas'); cv.className = 'xm-snow'; cv.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(cv);
+    var x = cv.getContext('2d'), W, H, dpr, F = [], run = true;
+    function size() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+      cv.width = W * dpr; cv.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.min(70, Math.round(W * H / 22000));
+      while (F.length < n) F.push(mk(true)); F.length = n;
+    }
+    function mk(any) {
+      var gold = Math.random() < .4;
+      return { x: Math.random() * W, y: any ? Math.random() * H : -8, r: gold ? .7 + Math.random() * 1.4 : 1 + Math.random() * 2.2,
+        v: .25 + Math.random() * .7, s: Math.random() * 6.28, w: .3 + Math.random() * .6, gold: gold, a: .35 + Math.random() * .5 };
+    }
+    size(); addEventListener('resize', size);
+    document.addEventListener('visibilitychange', function () { run = !document.hidden; if (run) requestAnimationFrame(loop); });
+    function loop() {
+      if (!run) return;
+      x.clearRect(0, 0, W, H);
+      for (var i = 0; i < F.length; i++) {
+        var p = F[i];
+        p.y += p.v; p.s += .012; p.x += Math.sin(p.s) * p.w * .5;
+        if (p.y > H + 8) F[i] = p = mk(false);
+        var tw = p.gold ? .55 + .45 * Math.sin(p.s * 4) : 1;
+        var gr = x.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3);
+        if (p.gold) { gr.addColorStop(0, 'rgba(255,226,150,' + (p.a * tw) + ')'); gr.addColorStop(1, 'rgba(228,181,75,0)'); }
+        else { gr.addColorStop(0, 'rgba(255,255,255,' + p.a + ')'); gr.addColorStop(.45, 'rgba(255,255,255,' + (p.a * .45) + ')'); gr.addColorStop(1, 'rgba(255,255,255,0)'); }
+        x.fillStyle = gr; x.beginPath(); x.arc(p.x, p.y, p.r * 3, 0, 6.3); x.fill();
+      }
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  });
+})();
