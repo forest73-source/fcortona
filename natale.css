@@ -1,7 +1,7 @@
-/* Natale — si attiva da solo dal 1° dicembre al 6 gennaio (vedi site.js).
+/* Natale — si attiva da solo dal 1° dicembre al 7 gennaio (vedi site.js).
    Stile sobrio, in tono col sito: neve di luce bianca e oro, stella sul logo,
    un augurio nel primo schermo e un biglietto in basso che si può chiudere. */
-:root{--xm-gold:#c9a24a;--xm-gold-hi:#ffe29a;--xm-wine:#5c1622;--xm-wine-2:#2e0a11;--xm-cream:#f1ece2}
+:root{--xm-gold:#c9a24a;--xm-gold-hi:#ffe29a;--xm-wine:#b3122a;--xm-wine-2:#6d0719;--xm-cream:#f1ece2}
 
 /* neve di luce: sopra la pagina ma sotto il menu, non blocca i clic */
 .xm-snow{position:fixed;inset:0;width:100%;height:100%;z-index:900;pointer-events:none}
@@ -12,11 +12,33 @@
   color:var(--xm-gold-hi);text-shadow:0 0 10px rgba(255,214,120,.85),0 0 22px rgba(255,190,90,.45);animation:xm-twinkle 2.8s ease-in-out infinite}
 @keyframes xm-twinkle{0%,100%{opacity:.45;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(20deg)}}
 
-/* augurio nel primo schermo della home */
-.xm-greet{display:inline-flex;align-items:center;gap:.7rem;margin:0 0 1.1rem;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;
-  font-size:clamp(1.15rem,2.2vw,1.45rem);letter-spacing:.04em;color:var(--xm-gold-hi)}
-.xm-greet i{font-style:normal;font-size:.7em;color:var(--xm-gold);animation:xm-twinkle 2.8s ease-in-out infinite}
-.xm-greet i:last-child{animation-delay:1.4s}
+/* augurio: nastro rosso con bordo d'oro */
+.xm-greet{display:block;width:fit-content;max-width:100%;box-sizing:border-box;margin:0 0 1.8rem;padding:.75rem 3rem .9rem 1.6rem;color:#fff;
+  background:linear-gradient(100deg,#8d0a1c,#d8172b 55%,#a80f24);clip-path:polygon(0 0,100% 0,calc(100% - 1.5rem) 50%,100% 100%,0 100%);
+  box-shadow:inset 0 2px #e8b94f,inset 0 -2px #e8b94f;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic}
+.xm-greet small{display:block;font-size:1.3rem;line-height:1.1;color:#ffe9b8}
+.xm-greet strong{display:block;font-size:clamp(2.6rem,5vw,4rem);font-weight:600;line-height:1;text-shadow:0 2px 10px rgba(70,0,10,.55)}
+
+/* la stanza si scalda di rosso */
+.natale .hero.hero--glow{background:radial-gradient(ellipse at 72% 45%,#8a1022 0%,#4d0814 48%,#21040a 100%);padding-top:11rem}
+.natale header.js-header{background:rgba(74,6,18,.96);border-bottom-color:rgba(232,185,79,.5)}
+.natale .hero .hero-subtitle{color:#ffe29a}
+.natale .hero--glow h1 span{color:#f3cf7a}
+.natale .hero--glow .scroll-down,.natale .glow-state,.natale .glow-cap{color:#f6e6d8}
+.natale .glow-cap a{color:#ffe29a}
+.natale footer{background:linear-gradient(#5a0a18,#21040a)}
+
+/* ghirlanda */
+.xm-garland{position:absolute;left:0;right:0;top:calc(100% - 8px);height:84px;z-index:-1;pointer-events:none;overflow:hidden;transition:opacity .5s,transform .5s;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}
+.xm-garland.off{opacity:0;transform:translateY(-30px)}
+.xm-garland svg{display:block}
+.xm-lights circle{filter:drop-shadow(0 0 4px #ffd27a);animation:xm-light 2.4s ease-in-out infinite}
+.xm-lights .l1{animation-delay:.8s}.xm-lights .l2{animation-delay:1.6s}
+@keyframes xm-light{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* fiocco: appoggiato sul bordo alto del quadro, come su un pacco; non arriva agli occhi */
+.xm-bow{--w:clamp(80px,8vw,112px);position:relative;z-index:3;width:var(--w);margin:0 auto calc(var(--w) * -.4);pointer-events:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))}
+.xm-bow svg{display:block;width:100%}
 
 /* calore dietro l'opera della home */
 .natale .glow-frame{box-shadow:0 0 0 1px rgba(201,162,74,.25),0 0 90px rgba(150,30,45,.28),0 0 160px rgba(201,162,74,.12)}
@@ -45,6 +67,35 @@
 .xm-card :focus-visible{outline:2px solid var(--xm-gold-hi);outline-offset:2px}
 
 @media (prefers-reduced-motion:reduce){
-  .natale header .logo::after,.natale .site-header .logo::after,.xm-greet i{animation:none}
+  .natale header .logo::after,.natale .site-header .logo::after,.xm-lights circle{animation:none}
   .xm-card{transition:none}
 }
+
+@media (max-width:900px){.natale .hero.hero--glow{padding-top:11rem}}
+
+/* scena illustrata */
+.xm-scene{position:relative;height:max(96px,13vw);overflow:hidden;background:linear-gradient(#21040a,#7a0f22 55%,#c2283c);pointer-events:none}
+.xm-scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero--glow+.xm-scene{background:linear-gradient(#21040a,#7a0f22 55%,#c2283c)}
+/* il disegno sale nel primo schermo; spazio per la ghirlanda nelle pagine interne */
+.natale .hero.hero--glow{min-height:0;padding-top:10rem;padding-bottom:1.5rem}
+.natale .hero--glow .scroll-down{display:none}
+.natale .glow{width:min(100%,500px)}
+.natale .site-header.js-header{margin-bottom:72px}
+@media (max-width:900px){.natale .glow{width:100%}}
+
+/* contatti: letterina di Natale */
+.natale .contact-page .contact.xm-letter,.natale .contact.xm-letter{position:relative;z-index:1;width:calc(100% - 2rem);max-width:760px;box-sizing:border-box;margin:1.5rem auto 4.5rem!important;padding:2.6rem 2.4rem 3.6rem!important;
+  background:linear-gradient(160deg,#9c1026,#6d0719 60%,#4d0814);border:1px solid #e8b94f;outline:1px solid rgba(232,185,79,.45);outline-offset:-9px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.natale .contact.xm-letter h2{color:#ffe29a;padding:0 84px}
+.xm-stamp{position:absolute;top:20px;right:22px;width:66px;transform:rotate(5deg);filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+.xm-stamp svg{display:block;width:100%}
+.xm-note{margin:0 auto 1.4rem;padding:0 70px;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.4rem;line-height:1.3;color:#fff}
+.natale .xm-letter .field label{color:#ffe9b8}
+.natale .xm-letter .field input,.natale .xm-letter .field textarea{background:rgba(30,3,9,.6);border-color:rgba(255,226,154,.45)}
+.natale .xm-letter .field input:focus,.natale .xm-letter .field textarea:focus{border-color:#ffe29a}
+.natale .xm-letter .form .btn{background:#e8b94f;border-color:#e8b94f;color:#3a0610}
+.natale .xm-letter .form-note{color:#ffe29a}
+.xm-seal{position:absolute;left:50%;bottom:-34px;width:68px;height:68px;margin-left:-34px;display:grid;place-items:center;border-radius:48% 52% 50% 50%/52% 48% 52% 48%;color:#ffe29a;font-size:1.7rem;
+  background:radial-gradient(circle at 35% 30%,#f0303f,#a80f24 55%,#6d0513);box-shadow:0 6px 14px rgba(0,0,0,.5),inset 0 0 0 7px rgba(90,0,14,.35)}
+@media (max-width:600px){.natale .contact-page .contact.xm-letter,.natale .contact.xm-letter{padding:1.8rem 1.4rem 3.2rem!important}.xm-stamp{width:50px;top:16px;right:16px}.natale .contact.xm-letter h2{padding:0 54px 0 0;text-align:left}.xm-note{padding:0 50px 0 0;text-align:left;font-size:1.2rem}}
