@@ -166,7 +166,7 @@ var SITE_MAIL = 'cortonaitalianpainter@gmail.com';
   document.addEventListener('dragstart',function(e){ if(e.target && e.target.tagName==='IMG') e.preventDefault(); },{capture:true});
 })();
 
-/* Natale: si accende da solo dal 1° dicembre al 7 gennaio (ora del visitatore).
+/* Natale: si accende da solo dal 1° dicembre al 6 gennaio (ora del visitatore).
    Anteprima in qualsiasi giorno: aggiungi ?natale all'indirizzo; ?natale=0 la spegne. */
 (function () {
   var q = location.search, on;
@@ -176,7 +176,7 @@ var SITE_MAIL = 'cortonaitalianpainter@gmail.com';
     on = sessionStorage.getItem('natale') === '1';
   } catch (e) { on = /[?&]natale\b/.test(q) && !/[?&]natale=0\b/.test(q); }
   var d = new Date(), m = d.getMonth(), g = d.getDate();
-  if (!on && !(m === 11 || (m === 0 && g <= 7))) return;
+  if (!on && !(m === 11 || (m === 0 && g <= 6))) return;
 
   var lang = (document.documentElement.lang || 'it').slice(0, 2);
   var T = {
