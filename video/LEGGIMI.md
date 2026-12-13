@@ -21,6 +21,8 @@ Profili: TikTok @cortona.francesca · Instagram @cortona.francesca.arcani.
 | Testi, misure, tirature, disponibilità | le pagine del sito (`opere.html`, `index.html`, `contatti.html`) |
 | Materiale nuovo da montare (foto, video) | `video/da-montare/` |
 
+Il materiale per i video (foto, video, presentazioni) è nel repository privato forest73-source/materiale-video
+
 ## Come lavorare
 1. Parti da un modello in `video/modelli/` e cambia solo testi e immagini:
    - `reel-stampe-dopo-di-noi.html`: apertura con titolo, galleria, dettagli, sito nel telefono, chiusura.
