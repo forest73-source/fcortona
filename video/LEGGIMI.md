@@ -1,5 +1,7 @@
 # Video reel di Cortona Francesca — istruzioni per chi li monta
 
+> Per Muse: la regola completa (stile, gancio, regia, controlli) è in `video/REGOLA-MUSE.md`.
+
 Questa cartella serve a fare da soli reel come quelli già approvati da Francesca.
 Leggi tutto prima di cominciare.
 
